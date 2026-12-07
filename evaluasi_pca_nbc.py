@@ -118,13 +118,20 @@ def main():
         pca_nbc.fit(X_latih, y_latih)
 
         prediksi_pca = pca_nbc.predict(X_uji)
+        jumlah_benar = int((prediksi_pca == y_uji).sum())
         akurasi_pca = accuracy_score(y_uji, prediksi_pca)
-        jumlah_komponen = pca_nbc.named_steps["pca"].n_components_
+        pca_step = pca_nbc.named_steps["pca"]
+        jumlah_komponen = pca_step.n_components_
+        total_variansi = float(pca_step.explained_variance_ratio_.sum())
 
         hasil.append({
             "Fold": nomor_fold,
+            "Jumlah_Latih": len(X_latih),
+            "Jumlah_Uji": len(X_uji),
+            "Jumlah_Benar": jumlah_benar,
             "Akurasi_HOG_PCA_NBC": akurasi_pca,
-            "Jumlah_Komponen_PCA": jumlah_komponen
+            "Jumlah_Komponen_PCA": jumlah_komponen,
+            "Variansi_Dipertahankan": total_variansi,
         })
 
     df_hasil = pd.DataFrame(hasil)
@@ -151,9 +158,33 @@ def main():
     folder_hasil = FOLDER_PROYEK / "hasil_evaluasi"
     folder_hasil.mkdir(parents=True, exist_ok=True)
     file_csv = folder_hasil / "hasil_cv_hog_pca_nbc.csv"
+    file_excel = folder_hasil / "hasil_cv_hog_pca_nbc.xlsx"
     df_hasil.to_csv(file_csv, index=False)
 
-    print(f"\nHasil detail disimpan di:\n{file_csv}")
+    # Ekspor ke Excel dengan rumus aktif untuk Akurasi, Rata-rata, dan Standar Deviasi
+    with pd.ExcelWriter(file_excel, engine="openpyxl") as writer:
+        df_hasil.to_excel(writer, sheet_name="CV_5_Fold", index=False)
+        ws = writer.sheets["CV_5_Fold"]
+        n_fold = len(df_hasil)
+        for r in range(2, n_fold + 2):
+            ws.cell(row=r, column=5, value=f"=D{r}/C{r}")
+
+        r_rata = n_fold + 2
+        r_sd = n_fold + 3
+        ws.cell(row=r_rata, column=1, value="Rata-rata")
+        ws.cell(row=r_rata, column=2, value=f"=AVERAGE(B2:B{n_fold + 1})")
+        ws.cell(row=r_rata, column=3, value=f"=AVERAGE(C2:C{n_fold + 1})")
+        ws.cell(row=r_rata, column=4, value=f"=AVERAGE(D2:D{n_fold + 1})")
+        ws.cell(row=r_rata, column=5, value=f"=AVERAGE(E2:E{n_fold + 1})")
+        ws.cell(row=r_rata, column=6, value=f"=AVERAGE(F2:F{n_fold + 1})")
+        ws.cell(row=r_rata, column=7, value=f"=AVERAGE(G2:G{n_fold + 1})")
+
+        ws.cell(row=r_sd, column=1, value="Standar Deviasi")
+        ws.cell(row=r_sd, column=5, value=f"=STDEV.S(E2:E{n_fold + 1})")
+        ws.cell(row=r_sd, column=6, value=f"=STDEV.S(F2:F{n_fold + 1})")
+        ws.cell(row=r_sd, column=7, value=f"=STDEV.S(G2:G{n_fold + 1})")
+
+    print(f"\nHasil detail disimpan di:\n{file_csv}\n{file_excel}")
     print("\nEvaluasi 5-Fold CV selesai.")
 
 
