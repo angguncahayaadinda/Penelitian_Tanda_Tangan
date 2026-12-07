@@ -180,9 +180,9 @@ def main():
         ws.cell(row=r_rata, column=7, value=f"=AVERAGE(G2:G{n_fold + 1})")
 
         ws.cell(row=r_sd, column=1, value="Standar Deviasi")
-        ws.cell(row=r_sd, column=5, value=f"=STDEV.S(E2:E{n_fold + 1})")
-        ws.cell(row=r_sd, column=6, value=f"=STDEV.S(F2:F{n_fold + 1})")
-        ws.cell(row=r_sd, column=7, value=f"=STDEV.S(G2:G{n_fold + 1})")
+        ws.cell(row=r_sd, column=5, value=f"=STDEV(E2:E{n_fold + 1})")
+        ws.cell(row=r_sd, column=6, value=f"=STDEV(F2:F{n_fold + 1})")
+        ws.cell(row=r_sd, column=7, value=f"=STDEV(G2:G{n_fold + 1})")
 
     print(f"\nHasil detail disimpan di:\n{file_csv}\n{file_excel}")
     print("\nEvaluasi 5-Fold CV selesai.")
