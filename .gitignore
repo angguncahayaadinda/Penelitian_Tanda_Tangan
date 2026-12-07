@@ -1,0 +1,11 @@
+# File khusus presentasi (tidak di-upload ke GitHub)
+presentasi_satu_sampel.py
+
+# File workbook Excel
+*.xls
+*.xlsx
+*.xlsm
+*.xlsb
+
+# File README
+[Rr][Ee][Aa][Dd][Mm][Ee]*
