@@ -19,3 +19,9 @@ grafik_variansi_pca.png
 
 # Laporan proyek yang tidak di-upload
 [Ll][Aa][Pp][Oo][Rr][Aa][Nn]_[Pp][Rr][Oo][Yy][Ee][Kk]_[Uu][Aa][Ss].[Mm][Dd]
+
+# Pengaturan editor VS Code & cache Python
+.vscode/
+__pycache__/
+*.pyc
+~$*.xlsx
