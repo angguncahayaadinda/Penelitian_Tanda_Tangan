@@ -7,5 +7,12 @@ presentasi_satu_sampel.py
 *.xlsm
 *.xlsb
 
+# File CSV
+*.csv
+
+# Grafik yang tidak di-upload
+grafik_confusion_matrix.png
+grafik_variansi_pca.png
+
 # File README
 [Rr][Ee][Aa][Dd][Mm][Ee]*
